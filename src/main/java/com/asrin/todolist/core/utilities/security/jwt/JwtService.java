@@ -15,10 +15,9 @@ import java.util.Map;
 @Service
 public class JwtService {
 
-    // Bu bizim gizli imzamız. Sektörde bu bilgi application.properties içinde tutulur.
-    // Minimum 256-bit (32 karakter) uzunluğunda karmaşık bir anahtar olmalı.
-    private static final String SECRET_KEY = "AsrinTodoUygulamasiIcinCokGizliVeKarmaSikBirAnahtarKelimesi12345";
-
+    
+    
+    private static final String SECRET_KEY = ("")
     public String generateToken(String email, int userId) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("id", userId); // Token'ın içine kullanıcının ID'sini saklıyoruz!
