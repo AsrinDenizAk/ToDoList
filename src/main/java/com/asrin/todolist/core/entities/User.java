@@ -22,14 +22,14 @@ public class User {
     private int id;
 
     @Column(name = "email")
-    @Email
-    @NotNull
-    @NotBlank
+    @Email(message = "Lütfen geçerli bir e-posta adresi giriniz")
+    @NotNull(message = "E-posta alanı zorunludur")
+    @NotBlank(message = "E-posta alanı boş bırakılamaz")
     private String email;
 
     @Column(name = "password")
-    @NotBlank
-    @NotNull
+    @NotBlank(message = "Şifre alanı zorunludur")
+    @NotNull(message = "Şifre alanı boş bırakılamaz")
     private String password;
 
     @OneToMany(mappedBy = "user")

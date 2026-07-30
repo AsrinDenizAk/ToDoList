@@ -16,5 +16,8 @@ public interface TodoService{
 
     DataResult<List<Todo>> getByTitle(String title);
 
+    Result delete(int id);
+
+    Result update(Todo todo);
 
 }

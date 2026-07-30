@@ -10,6 +10,6 @@ import java.util.List;
 public interface TodoDao extends JpaRepository<Todo,Integer>{
 
     List<Todo> getByTitleContainsIgnoreCase(String title);
-
+    List<Todo> findByUserId(int userId);
 
 }

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@CrossOrigin // React'ten gelen isteklere izin verir
 @RequestMapping("api/todos")
 public class TodosController {
 
@@ -33,5 +34,16 @@ public class TodosController {
     public DataResult<List<Todo>> getbytitle(@RequestParam String title) {
         return this.todoService.getByTitle(title);
     }
+
+    @DeleteMapping("/delete")
+    public Result delete(@RequestParam int id) {
+        return this.todoService.delete(id);
+    }
+
+    @PutMapping("/update")
+    public Result update(@RequestBody Todo todo) {
+        return this.todoService.update(todo);
+    }
+
 
 }
